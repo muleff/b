@@ -48575,6 +48575,7 @@ export const proto = $root.proto = (() => {
             NewsletterChatsMigration.prototype.effectiveMigrated = null;
             NewsletterChatsMigration.prototype.countdownEndsAt = null;
             NewsletterChatsMigration.prototype.rolledBack = null;
+            NewsletterChatsMigration.prototype.channelsFolder = null;
 
             let $oneOfFields;
 
@@ -48590,6 +48591,11 @@ export const proto = $root.proto = (() => {
 
             Object.defineProperty(NewsletterChatsMigration.prototype, "_rolledBack", {
                 get: $util.oneOfGetter($oneOfFields = ["rolledBack"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            Object.defineProperty(NewsletterChatsMigration.prototype, "_channelsFolder", {
+                get: $util.oneOfGetter($oneOfFields = ["channelsFolder"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -48610,6 +48616,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(16).int64(m.countdownEndsAt);
                 if (m.rolledBack != null && Object.hasOwnProperty.call(m, "rolledBack"))
                     w.uint32(24).bool(m.rolledBack);
+                if (m.channelsFolder != null && Object.hasOwnProperty.call(m, "channelsFolder"))
+                    w.uint32(32).bool(m.channelsFolder);
                 return w;
             };
 
@@ -48646,6 +48654,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 3: {
                             m.rolledBack = r.bool();
+                            break;
+                        }
+                    case 4: {
+                            m.channelsFolder = r.bool();
                             break;
                         }
                     default:
@@ -48687,6 +48699,9 @@ export const proto = $root.proto = (() => {
                 if (d.rolledBack != null) {
                     m.rolledBack = Boolean(d.rolledBack);
                 }
+                if (d.channelsFolder != null) {
+                    m.channelsFolder = Boolean(d.channelsFolder);
+                }
                 return m;
             };
 
@@ -48717,6 +48732,11 @@ export const proto = $root.proto = (() => {
                     d.rolledBack = m.rolledBack;
                     if (o.oneofs)
                         d._rolledBack = "rolledBack";
+                }
+                if (m.channelsFolder != null && Object.hasOwnProperty.call(m, "channelsFolder")) {
+                    d.channelsFolder = m.channelsFolder;
+                    if (o.oneofs)
+                        d._channelsFolder = "channelsFolder";
                 }
                 return d;
             };
@@ -69025,910 +69045,6 @@ export const proto = $root.proto = (() => {
         };
 
         return MediaDomainInfo;
-    })();
-
-    proto.MediaEntry = (function() {
-
-        function MediaEntry(p) {
-            if (p)
-                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
-                    if (p[ks[i]] != null && ks[i] !== "__proto__")
-                        this[ks[i]] = p[ks[i]];
-        }
-
-        MediaEntry.prototype.fileSha256 = null;
-        MediaEntry.prototype.mediaKey = null;
-        MediaEntry.prototype.fileEncSha256 = null;
-        MediaEntry.prototype.directPath = null;
-        MediaEntry.prototype.mediaKeyTimestamp = null;
-        MediaEntry.prototype.serverMediaType = null;
-        MediaEntry.prototype.uploadToken = null;
-        MediaEntry.prototype.validatedTimestamp = null;
-        MediaEntry.prototype.sidecar = null;
-        MediaEntry.prototype.objectId = null;
-        MediaEntry.prototype.fbid = null;
-        MediaEntry.prototype.downloadableThumbnail = null;
-        MediaEntry.prototype.handle = null;
-        MediaEntry.prototype.filename = null;
-        MediaEntry.prototype.progressiveJpegDetails = null;
-        MediaEntry.prototype.size = null;
-        MediaEntry.prototype.lastDownloadAttemptTimestamp = null;
-
-        let $oneOfFields;
-
-        Object.defineProperty(MediaEntry.prototype, "_fileSha256", {
-            get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_mediaKey", {
-            get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_fileEncSha256", {
-            get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_directPath", {
-            get: $util.oneOfGetter($oneOfFields = ["directPath"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_mediaKeyTimestamp", {
-            get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_serverMediaType", {
-            get: $util.oneOfGetter($oneOfFields = ["serverMediaType"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_uploadToken", {
-            get: $util.oneOfGetter($oneOfFields = ["uploadToken"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_validatedTimestamp", {
-            get: $util.oneOfGetter($oneOfFields = ["validatedTimestamp"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_sidecar", {
-            get: $util.oneOfGetter($oneOfFields = ["sidecar"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_objectId", {
-            get: $util.oneOfGetter($oneOfFields = ["objectId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_fbid", {
-            get: $util.oneOfGetter($oneOfFields = ["fbid"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_downloadableThumbnail", {
-            get: $util.oneOfGetter($oneOfFields = ["downloadableThumbnail"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_handle", {
-            get: $util.oneOfGetter($oneOfFields = ["handle"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_filename", {
-            get: $util.oneOfGetter($oneOfFields = ["filename"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_progressiveJpegDetails", {
-            get: $util.oneOfGetter($oneOfFields = ["progressiveJpegDetails"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_size", {
-            get: $util.oneOfGetter($oneOfFields = ["size"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Object.defineProperty(MediaEntry.prototype, "_lastDownloadAttemptTimestamp", {
-            get: $util.oneOfGetter($oneOfFields = ["lastDownloadAttemptTimestamp"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        MediaEntry.create = function create(properties) {
-            return new MediaEntry(properties);
-        };
-
-        MediaEntry.encode = function encode(m, w, q) {
-            if (!w)
-                w = $Writer.create();
-            if (q === undefined)
-                q = 0;
-            if (q > $util.recursionLimit)
-                throw Error("max depth exceeded");
-            if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256"))
-                w.uint32(10).bytes(m.fileSha256);
-            if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey"))
-                w.uint32(18).bytes(m.mediaKey);
-            if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256"))
-                w.uint32(26).bytes(m.fileEncSha256);
-            if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath"))
-                w.uint32(34).string(m.directPath);
-            if (m.mediaKeyTimestamp != null && Object.hasOwnProperty.call(m, "mediaKeyTimestamp"))
-                w.uint32(40).int64(m.mediaKeyTimestamp);
-            if (m.serverMediaType != null && Object.hasOwnProperty.call(m, "serverMediaType"))
-                w.uint32(50).string(m.serverMediaType);
-            if (m.uploadToken != null && Object.hasOwnProperty.call(m, "uploadToken"))
-                w.uint32(58).bytes(m.uploadToken);
-            if (m.validatedTimestamp != null && Object.hasOwnProperty.call(m, "validatedTimestamp"))
-                w.uint32(66).bytes(m.validatedTimestamp);
-            if (m.sidecar != null && Object.hasOwnProperty.call(m, "sidecar"))
-                w.uint32(74).bytes(m.sidecar);
-            if (m.objectId != null && Object.hasOwnProperty.call(m, "objectId"))
-                w.uint32(82).string(m.objectId);
-            if (m.fbid != null && Object.hasOwnProperty.call(m, "fbid"))
-                w.uint32(90).string(m.fbid);
-            if (m.downloadableThumbnail != null && Object.hasOwnProperty.call(m, "downloadableThumbnail"))
-                $root.proto.MediaEntry.DownloadableThumbnail.encode(m.downloadableThumbnail, w.uint32(98).fork(), q + 1).ldelim();
-            if (m.handle != null && Object.hasOwnProperty.call(m, "handle"))
-                w.uint32(106).string(m.handle);
-            if (m.filename != null && Object.hasOwnProperty.call(m, "filename"))
-                w.uint32(114).string(m.filename);
-            if (m.progressiveJpegDetails != null && Object.hasOwnProperty.call(m, "progressiveJpegDetails"))
-                $root.proto.MediaEntry.ProgressiveJpegDetails.encode(m.progressiveJpegDetails, w.uint32(122).fork(), q + 1).ldelim();
-            if (m.size != null && Object.hasOwnProperty.call(m, "size"))
-                w.uint32(128).int64(m.size);
-            if (m.lastDownloadAttemptTimestamp != null && Object.hasOwnProperty.call(m, "lastDownloadAttemptTimestamp"))
-                w.uint32(136).int64(m.lastDownloadAttemptTimestamp);
-            return w;
-        };
-
-        MediaEntry.decode = function decode(r, l, e, n) {
-            if (!(r instanceof $Reader))
-                r = $Reader.create(r);
-            if (n === undefined)
-                n = 0;
-            if (n > $Reader.recursionLimit)
-                throw Error("maximum nesting depth exceeded");
-            var c, m;
-            if (l === undefined)
-                c = r.len;
-            else {
-                c = r.pos + l;
-                if (c > r.len)
-                    throw RangeError("index out of range");
-                l = r.len;
-                r.len = c;
-            }
-            m = new $root.proto.MediaEntry();
-            while (r.pos < c) {
-                var t = r.uint32();
-                if (t === e)
-                    break;
-                switch (t >>> 3) {
-                case 1: {
-                        m.fileSha256 = r.bytes();
-                        break;
-                    }
-                case 2: {
-                        m.mediaKey = r.bytes();
-                        break;
-                    }
-                case 3: {
-                        m.fileEncSha256 = r.bytes();
-                        break;
-                    }
-                case 4: {
-                        m.directPath = r.string();
-                        break;
-                    }
-                case 5: {
-                        m.mediaKeyTimestamp = r.int64();
-                        break;
-                    }
-                case 6: {
-                        m.serverMediaType = r.string();
-                        break;
-                    }
-                case 7: {
-                        m.uploadToken = r.bytes();
-                        break;
-                    }
-                case 8: {
-                        m.validatedTimestamp = r.bytes();
-                        break;
-                    }
-                case 9: {
-                        m.sidecar = r.bytes();
-                        break;
-                    }
-                case 10: {
-                        m.objectId = r.string();
-                        break;
-                    }
-                case 11: {
-                        m.fbid = r.string();
-                        break;
-                    }
-                case 12: {
-                        m.downloadableThumbnail = $root.proto.MediaEntry.DownloadableThumbnail.decode(r, r.uint32(), undefined, n + 1);
-                        break;
-                    }
-                case 13: {
-                        m.handle = r.string();
-                        break;
-                    }
-                case 14: {
-                        m.filename = r.string();
-                        break;
-                    }
-                case 15: {
-                        m.progressiveJpegDetails = $root.proto.MediaEntry.ProgressiveJpegDetails.decode(r, r.uint32(), undefined, n + 1);
-                        break;
-                    }
-                case 16: {
-                        m.size = r.int64();
-                        break;
-                    }
-                case 17: {
-                        m.lastDownloadAttemptTimestamp = r.int64();
-                        break;
-                    }
-                default:
-                    r.skipType(t & 7, n);
-                    break;
-                }
-            }
-            if (l !== undefined) {
-                if (r.pos !== c)
-                    throw RangeError("index out of range");
-                r.len = l;
-            }
-            return m;
-        };
-
-        MediaEntry.fromObject = function fromObject(d, n) {
-            if (d instanceof $root.proto.MediaEntry)
-                return d;
-            if (!$util.isObject(d))
-                throw TypeError(".proto.MediaEntry: object expected");
-            if (n === undefined)
-                n = 0;
-            if (n > $util.recursionLimit)
-                throw Error("maximum nesting depth exceeded");
-            var m = new $root.proto.MediaEntry();
-            if (d.fileSha256 != null) {
-                if (typeof d.fileSha256 === "string")
-                    $util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
-                else if (d.fileSha256.length >= 0)
-                    m.fileSha256 = d.fileSha256;
-            }
-            if (d.mediaKey != null) {
-                if (typeof d.mediaKey === "string")
-                    $util.base64.decode(d.mediaKey, m.mediaKey = $util.newBuffer($util.base64.length(d.mediaKey)), 0);
-                else if (d.mediaKey.length >= 0)
-                    m.mediaKey = d.mediaKey;
-            }
-            if (d.fileEncSha256 != null) {
-                if (typeof d.fileEncSha256 === "string")
-                    $util.base64.decode(d.fileEncSha256, m.fileEncSha256 = $util.newBuffer($util.base64.length(d.fileEncSha256)), 0);
-                else if (d.fileEncSha256.length >= 0)
-                    m.fileEncSha256 = d.fileEncSha256;
-            }
-            if (d.directPath != null) {
-                m.directPath = String(d.directPath);
-            }
-            if (d.mediaKeyTimestamp != null) {
-                if ($util.Long)
-                    m.mediaKeyTimestamp = $util.Long.fromValue(d.mediaKeyTimestamp, false);
-                else if (typeof d.mediaKeyTimestamp === "string")
-                    m.mediaKeyTimestamp = parseInt(d.mediaKeyTimestamp, 10);
-                else if (typeof d.mediaKeyTimestamp === "number")
-                    m.mediaKeyTimestamp = d.mediaKeyTimestamp;
-                else if (typeof d.mediaKeyTimestamp === "object")
-                    m.mediaKeyTimestamp = new $util.LongBits(d.mediaKeyTimestamp.low >>> 0, d.mediaKeyTimestamp.high >>> 0).toNumber();
-            }
-            if (d.serverMediaType != null) {
-                m.serverMediaType = String(d.serverMediaType);
-            }
-            if (d.uploadToken != null) {
-                if (typeof d.uploadToken === "string")
-                    $util.base64.decode(d.uploadToken, m.uploadToken = $util.newBuffer($util.base64.length(d.uploadToken)), 0);
-                else if (d.uploadToken.length >= 0)
-                    m.uploadToken = d.uploadToken;
-            }
-            if (d.validatedTimestamp != null) {
-                if (typeof d.validatedTimestamp === "string")
-                    $util.base64.decode(d.validatedTimestamp, m.validatedTimestamp = $util.newBuffer($util.base64.length(d.validatedTimestamp)), 0);
-                else if (d.validatedTimestamp.length >= 0)
-                    m.validatedTimestamp = d.validatedTimestamp;
-            }
-            if (d.sidecar != null) {
-                if (typeof d.sidecar === "string")
-                    $util.base64.decode(d.sidecar, m.sidecar = $util.newBuffer($util.base64.length(d.sidecar)), 0);
-                else if (d.sidecar.length >= 0)
-                    m.sidecar = d.sidecar;
-            }
-            if (d.objectId != null) {
-                m.objectId = String(d.objectId);
-            }
-            if (d.fbid != null) {
-                m.fbid = String(d.fbid);
-            }
-            if (d.downloadableThumbnail != null) {
-                if (!$util.isObject(d.downloadableThumbnail))
-                    throw TypeError(".proto.MediaEntry.downloadableThumbnail: object expected");
-                m.downloadableThumbnail = $root.proto.MediaEntry.DownloadableThumbnail.fromObject(d.downloadableThumbnail, n + 1);
-            }
-            if (d.handle != null) {
-                m.handle = String(d.handle);
-            }
-            if (d.filename != null) {
-                m.filename = String(d.filename);
-            }
-            if (d.progressiveJpegDetails != null) {
-                if (!$util.isObject(d.progressiveJpegDetails))
-                    throw TypeError(".proto.MediaEntry.progressiveJpegDetails: object expected");
-                m.progressiveJpegDetails = $root.proto.MediaEntry.ProgressiveJpegDetails.fromObject(d.progressiveJpegDetails, n + 1);
-            }
-            if (d.size != null) {
-                if ($util.Long)
-                    m.size = $util.Long.fromValue(d.size, false);
-                else if (typeof d.size === "string")
-                    m.size = parseInt(d.size, 10);
-                else if (typeof d.size === "number")
-                    m.size = d.size;
-                else if (typeof d.size === "object")
-                    m.size = new $util.LongBits(d.size.low >>> 0, d.size.high >>> 0).toNumber();
-            }
-            if (d.lastDownloadAttemptTimestamp != null) {
-                if ($util.Long)
-                    m.lastDownloadAttemptTimestamp = $util.Long.fromValue(d.lastDownloadAttemptTimestamp, false);
-                else if (typeof d.lastDownloadAttemptTimestamp === "string")
-                    m.lastDownloadAttemptTimestamp = parseInt(d.lastDownloadAttemptTimestamp, 10);
-                else if (typeof d.lastDownloadAttemptTimestamp === "number")
-                    m.lastDownloadAttemptTimestamp = d.lastDownloadAttemptTimestamp;
-                else if (typeof d.lastDownloadAttemptTimestamp === "object")
-                    m.lastDownloadAttemptTimestamp = new $util.LongBits(d.lastDownloadAttemptTimestamp.low >>> 0, d.lastDownloadAttemptTimestamp.high >>> 0).toNumber();
-            }
-            return m;
-        };
-
-        MediaEntry.toObject = function toObject(m, o, q) {
-            if (!o)
-                o = {};
-            if (q === undefined)
-                q = 0;
-            if (q > $util.recursionLimit)
-                throw Error("max depth exceeded");
-            var d = {};
-            if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256")) {
-                d.fileSha256 = o.bytes === String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
-                if (o.oneofs)
-                    d._fileSha256 = "fileSha256";
-            }
-            if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey")) {
-                d.mediaKey = o.bytes === String ? $util.base64.encode(m.mediaKey, 0, m.mediaKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.mediaKey) : m.mediaKey;
-                if (o.oneofs)
-                    d._mediaKey = "mediaKey";
-            }
-            if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256")) {
-                d.fileEncSha256 = o.bytes === String ? $util.base64.encode(m.fileEncSha256, 0, m.fileEncSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileEncSha256) : m.fileEncSha256;
-                if (o.oneofs)
-                    d._fileEncSha256 = "fileEncSha256";
-            }
-            if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath")) {
-                d.directPath = m.directPath;
-                if (o.oneofs)
-                    d._directPath = "directPath";
-            }
-            if (m.mediaKeyTimestamp != null && Object.hasOwnProperty.call(m, "mediaKeyTimestamp")) {
-                if (typeof BigInt !== "undefined" && o.longs === BigInt)
-                    d.mediaKeyTimestamp = typeof m.mediaKeyTimestamp === "number" ? BigInt(m.mediaKeyTimestamp) : $util.Long.fromBits(m.mediaKeyTimestamp.low >>> 0, m.mediaKeyTimestamp.high >>> 0, false).toBigInt();
-                else if (typeof m.mediaKeyTimestamp === "number")
-                    d.mediaKeyTimestamp = o.longs === String ? String(m.mediaKeyTimestamp) : m.mediaKeyTimestamp;
-                else
-                    d.mediaKeyTimestamp = o.longs === String ? longToString(m.mediaKeyTimestamp) : o.longs === Number ? longToNumber(m.mediaKeyTimestamp) : m.mediaKeyTimestamp;
-                if (o.oneofs)
-                    d._mediaKeyTimestamp = "mediaKeyTimestamp";
-            }
-            if (m.serverMediaType != null && Object.hasOwnProperty.call(m, "serverMediaType")) {
-                d.serverMediaType = m.serverMediaType;
-                if (o.oneofs)
-                    d._serverMediaType = "serverMediaType";
-            }
-            if (m.uploadToken != null && Object.hasOwnProperty.call(m, "uploadToken")) {
-                d.uploadToken = o.bytes === String ? $util.base64.encode(m.uploadToken, 0, m.uploadToken.length) : o.bytes === Array ? Array.prototype.slice.call(m.uploadToken) : m.uploadToken;
-                if (o.oneofs)
-                    d._uploadToken = "uploadToken";
-            }
-            if (m.validatedTimestamp != null && Object.hasOwnProperty.call(m, "validatedTimestamp")) {
-                d.validatedTimestamp = o.bytes === String ? $util.base64.encode(m.validatedTimestamp, 0, m.validatedTimestamp.length) : o.bytes === Array ? Array.prototype.slice.call(m.validatedTimestamp) : m.validatedTimestamp;
-                if (o.oneofs)
-                    d._validatedTimestamp = "validatedTimestamp";
-            }
-            if (m.sidecar != null && Object.hasOwnProperty.call(m, "sidecar")) {
-                d.sidecar = o.bytes === String ? $util.base64.encode(m.sidecar, 0, m.sidecar.length) : o.bytes === Array ? Array.prototype.slice.call(m.sidecar) : m.sidecar;
-                if (o.oneofs)
-                    d._sidecar = "sidecar";
-            }
-            if (m.objectId != null && Object.hasOwnProperty.call(m, "objectId")) {
-                d.objectId = m.objectId;
-                if (o.oneofs)
-                    d._objectId = "objectId";
-            }
-            if (m.fbid != null && Object.hasOwnProperty.call(m, "fbid")) {
-                d.fbid = m.fbid;
-                if (o.oneofs)
-                    d._fbid = "fbid";
-            }
-            if (m.downloadableThumbnail != null && Object.hasOwnProperty.call(m, "downloadableThumbnail")) {
-                d.downloadableThumbnail = $root.proto.MediaEntry.DownloadableThumbnail.toObject(m.downloadableThumbnail, o, q + 1);
-                if (o.oneofs)
-                    d._downloadableThumbnail = "downloadableThumbnail";
-            }
-            if (m.handle != null && Object.hasOwnProperty.call(m, "handle")) {
-                d.handle = m.handle;
-                if (o.oneofs)
-                    d._handle = "handle";
-            }
-            if (m.filename != null && Object.hasOwnProperty.call(m, "filename")) {
-                d.filename = m.filename;
-                if (o.oneofs)
-                    d._filename = "filename";
-            }
-            if (m.progressiveJpegDetails != null && Object.hasOwnProperty.call(m, "progressiveJpegDetails")) {
-                d.progressiveJpegDetails = $root.proto.MediaEntry.ProgressiveJpegDetails.toObject(m.progressiveJpegDetails, o, q + 1);
-                if (o.oneofs)
-                    d._progressiveJpegDetails = "progressiveJpegDetails";
-            }
-            if (m.size != null && Object.hasOwnProperty.call(m, "size")) {
-                if (typeof BigInt !== "undefined" && o.longs === BigInt)
-                    d.size = typeof m.size === "number" ? BigInt(m.size) : $util.Long.fromBits(m.size.low >>> 0, m.size.high >>> 0, false).toBigInt();
-                else if (typeof m.size === "number")
-                    d.size = o.longs === String ? String(m.size) : m.size;
-                else
-                    d.size = o.longs === String ? longToString(m.size) : o.longs === Number ? longToNumber(m.size) : m.size;
-                if (o.oneofs)
-                    d._size = "size";
-            }
-            if (m.lastDownloadAttemptTimestamp != null && Object.hasOwnProperty.call(m, "lastDownloadAttemptTimestamp")) {
-                if (typeof BigInt !== "undefined" && o.longs === BigInt)
-                    d.lastDownloadAttemptTimestamp = typeof m.lastDownloadAttemptTimestamp === "number" ? BigInt(m.lastDownloadAttemptTimestamp) : $util.Long.fromBits(m.lastDownloadAttemptTimestamp.low >>> 0, m.lastDownloadAttemptTimestamp.high >>> 0, false).toBigInt();
-                else if (typeof m.lastDownloadAttemptTimestamp === "number")
-                    d.lastDownloadAttemptTimestamp = o.longs === String ? String(m.lastDownloadAttemptTimestamp) : m.lastDownloadAttemptTimestamp;
-                else
-                    d.lastDownloadAttemptTimestamp = o.longs === String ? longToString(m.lastDownloadAttemptTimestamp) : o.longs === Number ? longToNumber(m.lastDownloadAttemptTimestamp) : m.lastDownloadAttemptTimestamp;
-                if (o.oneofs)
-                    d._lastDownloadAttemptTimestamp = "lastDownloadAttemptTimestamp";
-            }
-            return d;
-        };
-
-        MediaEntry.prototype.toJSON = function toJSON() {
-            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-        };
-
-        MediaEntry.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
-            if (typeUrlPrefix === undefined) {
-                typeUrlPrefix = "type.googleapis.com";
-            }
-            return typeUrlPrefix + "/proto.MediaEntry";
-        };
-
-        MediaEntry.DownloadableThumbnail = (function() {
-
-            function DownloadableThumbnail(p) {
-                if (p)
-                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
-                        if (p[ks[i]] != null && ks[i] !== "__proto__")
-                            this[ks[i]] = p[ks[i]];
-            }
-
-            DownloadableThumbnail.prototype.fileSha256 = null;
-            DownloadableThumbnail.prototype.fileEncSha256 = null;
-            DownloadableThumbnail.prototype.directPath = null;
-            DownloadableThumbnail.prototype.mediaKey = null;
-            DownloadableThumbnail.prototype.mediaKeyTimestamp = null;
-            DownloadableThumbnail.prototype.objectId = null;
-
-            let $oneOfFields;
-
-            Object.defineProperty(DownloadableThumbnail.prototype, "_fileSha256", {
-                get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            Object.defineProperty(DownloadableThumbnail.prototype, "_fileEncSha256", {
-                get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            Object.defineProperty(DownloadableThumbnail.prototype, "_directPath", {
-                get: $util.oneOfGetter($oneOfFields = ["directPath"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            Object.defineProperty(DownloadableThumbnail.prototype, "_mediaKey", {
-                get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            Object.defineProperty(DownloadableThumbnail.prototype, "_mediaKeyTimestamp", {
-                get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            Object.defineProperty(DownloadableThumbnail.prototype, "_objectId", {
-                get: $util.oneOfGetter($oneOfFields = ["objectId"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            DownloadableThumbnail.create = function create(properties) {
-                return new DownloadableThumbnail(properties);
-            };
-
-            DownloadableThumbnail.encode = function encode(m, w, q) {
-                if (!w)
-                    w = $Writer.create();
-                if (q === undefined)
-                    q = 0;
-                if (q > $util.recursionLimit)
-                    throw Error("max depth exceeded");
-                if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256"))
-                    w.uint32(10).bytes(m.fileSha256);
-                if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256"))
-                    w.uint32(18).bytes(m.fileEncSha256);
-                if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath"))
-                    w.uint32(26).string(m.directPath);
-                if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey"))
-                    w.uint32(34).bytes(m.mediaKey);
-                if (m.mediaKeyTimestamp != null && Object.hasOwnProperty.call(m, "mediaKeyTimestamp"))
-                    w.uint32(40).int64(m.mediaKeyTimestamp);
-                if (m.objectId != null && Object.hasOwnProperty.call(m, "objectId"))
-                    w.uint32(50).string(m.objectId);
-                return w;
-            };
-
-            DownloadableThumbnail.decode = function decode(r, l, e, n) {
-                if (!(r instanceof $Reader))
-                    r = $Reader.create(r);
-                if (n === undefined)
-                    n = 0;
-                if (n > $Reader.recursionLimit)
-                    throw Error("maximum nesting depth exceeded");
-                var c, m;
-                if (l === undefined)
-                    c = r.len;
-                else {
-                    c = r.pos + l;
-                    if (c > r.len)
-                        throw RangeError("index out of range");
-                    l = r.len;
-                    r.len = c;
-                }
-                m = new $root.proto.MediaEntry.DownloadableThumbnail();
-                while (r.pos < c) {
-                    var t = r.uint32();
-                    if (t === e)
-                        break;
-                    switch (t >>> 3) {
-                    case 1: {
-                            m.fileSha256 = r.bytes();
-                            break;
-                        }
-                    case 2: {
-                            m.fileEncSha256 = r.bytes();
-                            break;
-                        }
-                    case 3: {
-                            m.directPath = r.string();
-                            break;
-                        }
-                    case 4: {
-                            m.mediaKey = r.bytes();
-                            break;
-                        }
-                    case 5: {
-                            m.mediaKeyTimestamp = r.int64();
-                            break;
-                        }
-                    case 6: {
-                            m.objectId = r.string();
-                            break;
-                        }
-                    default:
-                        r.skipType(t & 7, n);
-                        break;
-                    }
-                }
-                if (l !== undefined) {
-                    if (r.pos !== c)
-                        throw RangeError("index out of range");
-                    r.len = l;
-                }
-                return m;
-            };
-
-            DownloadableThumbnail.fromObject = function fromObject(d, n) {
-                if (d instanceof $root.proto.MediaEntry.DownloadableThumbnail)
-                    return d;
-                if (!$util.isObject(d))
-                    throw TypeError(".proto.MediaEntry.DownloadableThumbnail: object expected");
-                if (n === undefined)
-                    n = 0;
-                if (n > $util.recursionLimit)
-                    throw Error("maximum nesting depth exceeded");
-                var m = new $root.proto.MediaEntry.DownloadableThumbnail();
-                if (d.fileSha256 != null) {
-                    if (typeof d.fileSha256 === "string")
-                        $util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
-                    else if (d.fileSha256.length >= 0)
-                        m.fileSha256 = d.fileSha256;
-                }
-                if (d.fileEncSha256 != null) {
-                    if (typeof d.fileEncSha256 === "string")
-                        $util.base64.decode(d.fileEncSha256, m.fileEncSha256 = $util.newBuffer($util.base64.length(d.fileEncSha256)), 0);
-                    else if (d.fileEncSha256.length >= 0)
-                        m.fileEncSha256 = d.fileEncSha256;
-                }
-                if (d.directPath != null) {
-                    m.directPath = String(d.directPath);
-                }
-                if (d.mediaKey != null) {
-                    if (typeof d.mediaKey === "string")
-                        $util.base64.decode(d.mediaKey, m.mediaKey = $util.newBuffer($util.base64.length(d.mediaKey)), 0);
-                    else if (d.mediaKey.length >= 0)
-                        m.mediaKey = d.mediaKey;
-                }
-                if (d.mediaKeyTimestamp != null) {
-                    if ($util.Long)
-                        m.mediaKeyTimestamp = $util.Long.fromValue(d.mediaKeyTimestamp, false);
-                    else if (typeof d.mediaKeyTimestamp === "string")
-                        m.mediaKeyTimestamp = parseInt(d.mediaKeyTimestamp, 10);
-                    else if (typeof d.mediaKeyTimestamp === "number")
-                        m.mediaKeyTimestamp = d.mediaKeyTimestamp;
-                    else if (typeof d.mediaKeyTimestamp === "object")
-                        m.mediaKeyTimestamp = new $util.LongBits(d.mediaKeyTimestamp.low >>> 0, d.mediaKeyTimestamp.high >>> 0).toNumber();
-                }
-                if (d.objectId != null) {
-                    m.objectId = String(d.objectId);
-                }
-                return m;
-            };
-
-            DownloadableThumbnail.toObject = function toObject(m, o, q) {
-                if (!o)
-                    o = {};
-                if (q === undefined)
-                    q = 0;
-                if (q > $util.recursionLimit)
-                    throw Error("max depth exceeded");
-                var d = {};
-                if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256")) {
-                    d.fileSha256 = o.bytes === String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
-                    if (o.oneofs)
-                        d._fileSha256 = "fileSha256";
-                }
-                if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256")) {
-                    d.fileEncSha256 = o.bytes === String ? $util.base64.encode(m.fileEncSha256, 0, m.fileEncSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileEncSha256) : m.fileEncSha256;
-                    if (o.oneofs)
-                        d._fileEncSha256 = "fileEncSha256";
-                }
-                if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath")) {
-                    d.directPath = m.directPath;
-                    if (o.oneofs)
-                        d._directPath = "directPath";
-                }
-                if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey")) {
-                    d.mediaKey = o.bytes === String ? $util.base64.encode(m.mediaKey, 0, m.mediaKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.mediaKey) : m.mediaKey;
-                    if (o.oneofs)
-                        d._mediaKey = "mediaKey";
-                }
-                if (m.mediaKeyTimestamp != null && Object.hasOwnProperty.call(m, "mediaKeyTimestamp")) {
-                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
-                        d.mediaKeyTimestamp = typeof m.mediaKeyTimestamp === "number" ? BigInt(m.mediaKeyTimestamp) : $util.Long.fromBits(m.mediaKeyTimestamp.low >>> 0, m.mediaKeyTimestamp.high >>> 0, false).toBigInt();
-                    else if (typeof m.mediaKeyTimestamp === "number")
-                        d.mediaKeyTimestamp = o.longs === String ? String(m.mediaKeyTimestamp) : m.mediaKeyTimestamp;
-                    else
-                        d.mediaKeyTimestamp = o.longs === String ? longToString(m.mediaKeyTimestamp) : o.longs === Number ? longToNumber(m.mediaKeyTimestamp) : m.mediaKeyTimestamp;
-                    if (o.oneofs)
-                        d._mediaKeyTimestamp = "mediaKeyTimestamp";
-                }
-                if (m.objectId != null && Object.hasOwnProperty.call(m, "objectId")) {
-                    d.objectId = m.objectId;
-                    if (o.oneofs)
-                        d._objectId = "objectId";
-                }
-                return d;
-            };
-
-            DownloadableThumbnail.prototype.toJSON = function toJSON() {
-                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-            };
-
-            DownloadableThumbnail.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
-                if (typeUrlPrefix === undefined) {
-                    typeUrlPrefix = "type.googleapis.com";
-                }
-                return typeUrlPrefix + "/proto.MediaEntry.DownloadableThumbnail";
-            };
-
-            return DownloadableThumbnail;
-        })();
-
-        MediaEntry.ProgressiveJpegDetails = (function() {
-
-            function ProgressiveJpegDetails(p) {
-                this.scanLengths = [];
-                if (p)
-                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
-                        if (p[ks[i]] != null && ks[i] !== "__proto__")
-                            this[ks[i]] = p[ks[i]];
-            }
-
-            ProgressiveJpegDetails.prototype.scanLengths = $util.emptyArray;
-            ProgressiveJpegDetails.prototype.sidecar = null;
-
-            let $oneOfFields;
-
-            Object.defineProperty(ProgressiveJpegDetails.prototype, "_sidecar", {
-                get: $util.oneOfGetter($oneOfFields = ["sidecar"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            ProgressiveJpegDetails.create = function create(properties) {
-                return new ProgressiveJpegDetails(properties);
-            };
-
-            ProgressiveJpegDetails.encode = function encode(m, w, q) {
-                if (!w)
-                    w = $Writer.create();
-                if (q === undefined)
-                    q = 0;
-                if (q > $util.recursionLimit)
-                    throw Error("max depth exceeded");
-                if (m.scanLengths != null && m.scanLengths.length) {
-                    w.uint32(10).fork();
-                    for (var i = 0; i < m.scanLengths.length; ++i)
-                        w.uint32(m.scanLengths[i]);
-                    w.ldelim();
-                }
-                if (m.sidecar != null && Object.hasOwnProperty.call(m, "sidecar"))
-                    w.uint32(18).bytes(m.sidecar);
-                return w;
-            };
-
-            ProgressiveJpegDetails.decode = function decode(r, l, e, n) {
-                if (!(r instanceof $Reader))
-                    r = $Reader.create(r);
-                if (n === undefined)
-                    n = 0;
-                if (n > $Reader.recursionLimit)
-                    throw Error("maximum nesting depth exceeded");
-                var c, m;
-                if (l === undefined)
-                    c = r.len;
-                else {
-                    c = r.pos + l;
-                    if (c > r.len)
-                        throw RangeError("index out of range");
-                    l = r.len;
-                    r.len = c;
-                }
-                m = new $root.proto.MediaEntry.ProgressiveJpegDetails();
-                while (r.pos < c) {
-                    var t = r.uint32();
-                    if (t === e)
-                        break;
-                    switch (t >>> 3) {
-                    case 1: {
-                            if (!(m.scanLengths && m.scanLengths.length))
-                                m.scanLengths = [];
-                            if ((t & 7) === 2) {
-                                var c2 = r.uint32() + r.pos;
-                                if (c2 > r.len)
-                                    throw RangeError("index out of range");
-                                r.len = c2;
-                                while (r.pos < c2)
-                                    m.scanLengths.push(r.uint32());
-                                if (r.pos !== c2)
-                                    throw RangeError("index out of range");
-                                r.len = c;
-                            } else
-                                m.scanLengths.push(r.uint32());
-                            break;
-                        }
-                    case 2: {
-                            m.sidecar = r.bytes();
-                            break;
-                        }
-                    default:
-                        r.skipType(t & 7, n);
-                        break;
-                    }
-                }
-                if (l !== undefined) {
-                    if (r.pos !== c)
-                        throw RangeError("index out of range");
-                    r.len = l;
-                }
-                return m;
-            };
-
-            ProgressiveJpegDetails.fromObject = function fromObject(d, n) {
-                if (d instanceof $root.proto.MediaEntry.ProgressiveJpegDetails)
-                    return d;
-                if (!$util.isObject(d))
-                    throw TypeError(".proto.MediaEntry.ProgressiveJpegDetails: object expected");
-                if (n === undefined)
-                    n = 0;
-                if (n > $util.recursionLimit)
-                    throw Error("maximum nesting depth exceeded");
-                var m = new $root.proto.MediaEntry.ProgressiveJpegDetails();
-                if (d.scanLengths) {
-                    if (!Array.isArray(d.scanLengths))
-                        throw TypeError(".proto.MediaEntry.ProgressiveJpegDetails.scanLengths: array expected");
-                    m.scanLengths = [];
-                    for (var i = 0; i < d.scanLengths.length; ++i) {
-                        m.scanLengths[i] = d.scanLengths[i] >>> 0;
-                    }
-                }
-                if (d.sidecar != null) {
-                    if (typeof d.sidecar === "string")
-                        $util.base64.decode(d.sidecar, m.sidecar = $util.newBuffer($util.base64.length(d.sidecar)), 0);
-                    else if (d.sidecar.length >= 0)
-                        m.sidecar = d.sidecar;
-                }
-                return m;
-            };
-
-            ProgressiveJpegDetails.toObject = function toObject(m, o, q) {
-                if (!o)
-                    o = {};
-                if (q === undefined)
-                    q = 0;
-                if (q > $util.recursionLimit)
-                    throw Error("max depth exceeded");
-                var d = {};
-                if (o.arrays || o.defaults) {
-                    d.scanLengths = [];
-                }
-                if (m.scanLengths && m.scanLengths.length) {
-                    d.scanLengths = [];
-                    for (var j = 0; j < m.scanLengths.length; ++j) {
-                        d.scanLengths[j] = m.scanLengths[j];
-                    }
-                }
-                if (m.sidecar != null && Object.hasOwnProperty.call(m, "sidecar")) {
-                    d.sidecar = o.bytes === String ? $util.base64.encode(m.sidecar, 0, m.sidecar.length) : o.bytes === Array ? Array.prototype.slice.call(m.sidecar) : m.sidecar;
-                    if (o.oneofs)
-                        d._sidecar = "sidecar";
-                }
-                return d;
-            };
-
-            ProgressiveJpegDetails.prototype.toJSON = function toJSON() {
-                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-            };
-
-            ProgressiveJpegDetails.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
-                if (typeUrlPrefix === undefined) {
-                    typeUrlPrefix = "type.googleapis.com";
-                }
-                return typeUrlPrefix + "/proto.MediaEntry.ProgressiveJpegDetails";
-            };
-
-            return ProgressiveJpegDetails;
-        })();
-
-        return MediaEntry;
     })();
 
     proto.MediaKeyDomain = (function() {
@@ -121904,6 +121020,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
+        values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -143849,6 +142966,7 @@ export const proto = $root.proto = (() => {
         SyncActionValue.prototype.hatchCvmSecretAction = null;
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
         SyncActionValue.prototype.teeClusterAssignmentAction = null;
+        SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
 
         let $oneOfFields;
 
@@ -144322,6 +143440,11 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        Object.defineProperty(SyncActionValue.prototype, "_channelsFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["channelsFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         SyncActionValue.create = function create(properties) {
             return new SyncActionValue(properties);
         };
@@ -144521,6 +143644,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(m.businessFolderChatPreferenceAction, w.uint32(818).fork(), q + 1).ldelim();
             if (m.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(m, "teeClusterAssignmentAction"))
                 $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(m.teeClusterAssignmentAction, w.uint32(826).fork(), q + 1).ldelim();
+            if (m.channelsFolderChatPreferenceAction != null && Object.hasOwnProperty.call(m, "channelsFolderChatPreferenceAction"))
+                $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(m.channelsFolderChatPreferenceAction, w.uint32(834).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -144921,6 +144046,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 103: {
                         m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 104: {
+                        m.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -145421,6 +144550,11 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.SyncActionValue.teeClusterAssignmentAction: object expected");
                 m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.fromObject(d.teeClusterAssignmentAction, n + 1);
             }
+            if (d.channelsFolderChatPreferenceAction != null) {
+                if (!$util.isObject(d.channelsFolderChatPreferenceAction))
+                    throw TypeError(".proto.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
+                m.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(d.channelsFolderChatPreferenceAction, n + 1);
+            }
             return m;
         };
 
@@ -145906,6 +145040,11 @@ export const proto = $root.proto = (() => {
                 d.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.toObject(m.teeClusterAssignmentAction, o, q + 1);
                 if (o.oneofs)
                     d._teeClusterAssignmentAction = "teeClusterAssignmentAction";
+            }
+            if (m.channelsFolderChatPreferenceAction != null && Object.hasOwnProperty.call(m, "channelsFolderChatPreferenceAction")) {
+                d.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(m.channelsFolderChatPreferenceAction, o, q + 1);
+                if (o.oneofs)
+                    d._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
             }
             return d;
         };
@@ -148875,6 +148014,151 @@ export const proto = $root.proto = (() => {
             };
 
             return CallLogAction;
+        })();
+
+        SyncActionValue.ChannelsFolderChatPreferenceAction = (function() {
+
+            function ChannelsFolderChatPreferenceAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            ChannelsFolderChatPreferenceAction.prototype.preference = null;
+
+            let $oneOfFields;
+
+            Object.defineProperty(ChannelsFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            ChannelsFolderChatPreferenceAction.create = function create(properties) {
+                return new ChannelsFolderChatPreferenceAction(properties);
+            };
+
+            ChannelsFolderChatPreferenceAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.preference != null && Object.hasOwnProperty.call(m, "preference"))
+                    w.uint32(8).int32(m.preference);
+                return w;
+            };
+
+            ChannelsFolderChatPreferenceAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.preference = r.int32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            ChannelsFolderChatPreferenceAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.ChannelsFolderChatPreferenceAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                switch (d.preference) {
+                default:
+                    if (typeof d.preference === "number") {
+                        m.preference = d.preference;
+                        break;
+                    }
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    m.preference = 0;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY":
+                case 1:
+                    m.preference = 1;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS":
+                case 2:
+                    m.preference = 2;
+                    break;
+                }
+                return m;
+            };
+
+            ChannelsFolderChatPreferenceAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.preference != null && Object.hasOwnProperty.call(m, "preference")) {
+                    d.preference = o.enums === String ? $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[m.preference] === undefined ? m.preference : $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[m.preference] : m.preference;
+                    if (o.oneofs)
+                        d._preference = "preference";
+                }
+                return d;
+            };
+
+            ChannelsFolderChatPreferenceAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            ChannelsFolderChatPreferenceAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.ChannelsFolderChatPreferenceAction";
+            };
+
+            ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY"] = 1;
+                values[valuesById[2] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS"] = 2;
+                return values;
+            })();
+
+            return ChannelsFolderChatPreferenceAction;
         })();
 
         SyncActionValue.ChatAssignmentAction = (function() {
@@ -169892,6 +169176,7 @@ export const proto = $root.proto = (() => {
         TEEResponseMetadata.prototype.telemetry = null;
         TEEResponseMetadata.prototype.isLastChunk = null;
         TEEResponseMetadata.prototype.admissionRefusalReason = null;
+        TEEResponseMetadata.prototype.agentStateRootStatus = null;
 
         let $oneOfFields;
 
@@ -169930,6 +169215,11 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        Object.defineProperty(TEEResponseMetadata.prototype, "_agentStateRootStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         TEEResponseMetadata.create = function create(properties) {
             return new TEEResponseMetadata(properties);
         };
@@ -169963,6 +169253,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(64).bool(m.isLastChunk);
             if (m.admissionRefusalReason != null && Object.hasOwnProperty.call(m, "admissionRefusalReason"))
                 w.uint32(72).int32(m.admissionRefusalReason);
+            if (m.agentStateRootStatus != null && Object.hasOwnProperty.call(m, "agentStateRootStatus"))
+                w.uint32(80).int32(m.agentStateRootStatus);
             return w;
         };
 
@@ -170027,6 +169319,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 9: {
                         m.admissionRefusalReason = r.int32();
+                        break;
+                    }
+                case 10: {
+                        m.agentStateRootStatus = r.int32();
                         break;
                     }
                 default:
@@ -170166,6 +169462,46 @@ export const proto = $root.proto = (() => {
                 m.admissionRefusalReason = 1;
                 break;
             }
+            switch (d.agentStateRootStatus) {
+            default:
+                if (typeof d.agentStateRootStatus === "number") {
+                    m.agentStateRootStatus = d.agentStateRootStatus;
+                    break;
+                }
+                break;
+            case "STATUS_UNSPECIFIED":
+            case 0:
+                m.agentStateRootStatus = 0;
+                break;
+            case "STATUS_STORED":
+            case 2:
+                m.agentStateRootStatus = 2;
+                break;
+            case "STATUS_INVALID_REQUEST":
+            case 3:
+                m.agentStateRootStatus = 3;
+                break;
+            case "STATUS_AUTH_REQUIRED":
+            case 4:
+                m.agentStateRootStatus = 4;
+                break;
+            case "STATUS_INVALID_PROOF":
+            case 6:
+                m.agentStateRootStatus = 6;
+                break;
+            case "STATUS_NO_CLUSTER":
+            case 8:
+                m.agentStateRootStatus = 8;
+                break;
+            case "STATUS_CONFLICT":
+            case 9:
+                m.agentStateRootStatus = 9;
+                break;
+            case "STATUS_RETRY":
+            case 10:
+                m.agentStateRootStatus = 10;
+                break;
+            }
             return m;
         };
 
@@ -170227,6 +169563,11 @@ export const proto = $root.proto = (() => {
                 d.admissionRefusalReason = o.enums === String ? $root.proto.TEEAdmissionRefusalReason[m.admissionRefusalReason] === undefined ? m.admissionRefusalReason : $root.proto.TEEAdmissionRefusalReason[m.admissionRefusalReason] : m.admissionRefusalReason;
                 if (o.oneofs)
                     d._admissionRefusalReason = "admissionRefusalReason";
+            }
+            if (m.agentStateRootStatus != null && Object.hasOwnProperty.call(m, "agentStateRootStatus")) {
+                d.agentStateRootStatus = o.enums === String ? $root.proto.AgentStateRootProvisioningResponse.Status[m.agentStateRootStatus] === undefined ? m.agentStateRootStatus : $root.proto.AgentStateRootProvisioningResponse.Status[m.agentStateRootStatus] : m.agentStateRootStatus;
+                if (o.oneofs)
+                    d._agentStateRootStatus = "agentStateRootStatus";
             }
             return d;
         };
@@ -171948,6 +171289,7 @@ export const proto = $root.proto = (() => {
         TeeChatRequest.prototype.clientToolResponses = $util.emptyArray;
         TeeChatRequest.prototype.personalizationInfo = null;
         TeeChatRequest.prototype.prefixCacheContext = null;
+        TeeChatRequest.prototype.agentStateRootKey = null;
 
         let $oneOfFields;
 
@@ -171978,6 +171320,11 @@ export const proto = $root.proto = (() => {
 
         Object.defineProperty(TeeChatRequest.prototype, "_prefixCacheContext", {
             get: $util.oneOfGetter($oneOfFields = ["prefixCacheContext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        Object.defineProperty(TeeChatRequest.prototype, "_agentStateRootKey", {
+            get: $util.oneOfGetter($oneOfFields = ["agentStateRootKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -172022,6 +171369,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.PersonalizationInfo.encode(m.personalizationInfo, w.uint32(74).fork(), q + 1).ldelim();
             if (m.prefixCacheContext != null && Object.hasOwnProperty.call(m, "prefixCacheContext"))
                 $root.proto.TEEPrefixCacheContext.encode(m.prefixCacheContext, w.uint32(146).fork(), q + 1).ldelim();
+            if (m.agentStateRootKey != null && Object.hasOwnProperty.call(m, "agentStateRootKey"))
+                w.uint32(162).bytes(m.agentStateRootKey);
             return w;
         };
 
@@ -172121,6 +171470,10 @@ export const proto = $root.proto = (() => {
                         m.prefixCacheContext = $root.proto.TEEPrefixCacheContext.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
+                case 20: {
+                        m.agentStateRootKey = r.bytes();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -172216,6 +171569,12 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.TeeChatRequest.prefixCacheContext: object expected");
                 m.prefixCacheContext = $root.proto.TEEPrefixCacheContext.fromObject(d.prefixCacheContext, n + 1);
             }
+            if (d.agentStateRootKey != null) {
+                if (typeof d.agentStateRootKey === "string")
+                    $util.base64.decode(d.agentStateRootKey, m.agentStateRootKey = $util.newBuffer($util.base64.length(d.agentStateRootKey)), 0);
+                else if (d.agentStateRootKey.length >= 0)
+                    m.agentStateRootKey = d.agentStateRootKey;
+            }
             return m;
         };
 
@@ -172291,6 +171650,11 @@ export const proto = $root.proto = (() => {
                 d.prefixCacheContext = $root.proto.TEEPrefixCacheContext.toObject(m.prefixCacheContext, o, q + 1);
                 if (o.oneofs)
                     d._prefixCacheContext = "prefixCacheContext";
+            }
+            if (m.agentStateRootKey != null && Object.hasOwnProperty.call(m, "agentStateRootKey")) {
+                d.agentStateRootKey = o.bytes === String ? $util.base64.encode(m.agentStateRootKey, 0, m.agentStateRootKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.agentStateRootKey) : m.agentStateRootKey;
+                if (o.oneofs)
+                    d._agentStateRootKey = "agentStateRootKey";
             }
             return d;
         };
