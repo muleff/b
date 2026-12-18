@@ -13829,6 +13829,10 @@ export const proto = $root.proto = (() => {
                     case 100:
                         m.capabilities[i] = 100;
                         break;
+                    case "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED":
+                    case 101:
+                        m.capabilities[i] = 101;
+                        break;
                     }
                 }
             }
@@ -13969,6 +13973,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
             values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
             values[valuesById[100] = "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED"] = 100;
+            values[valuesById[101] = "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED"] = 101;
             return values;
         })();
 
@@ -18628,6 +18633,7 @@ export const proto = $root.proto = (() => {
         BotMetadata.prototype.interjectionMetadata = null;
         BotMetadata.prototype.responsePartMetadata = null;
         BotMetadata.prototype.promptTemplateMetadata = null;
+        BotMetadata.prototype.streamPhase = null;
         BotMetadata.prototype.internalMetadata = null;
 
         let $oneOfFields;
@@ -18862,6 +18868,11 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        Object.defineProperty(BotMetadata.prototype, "_streamPhase", {
+            get: $util.oneOfGetter($oneOfFields = ["streamPhase"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -18970,6 +18981,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.BotResponsePartMetadata.encode(m.responsePartMetadata, w.uint32(370).fork(), q + 1).ldelim();
             if (m.promptTemplateMetadata != null && Object.hasOwnProperty.call(m, "promptTemplateMetadata"))
                 $root.proto.BotPromptTemplateMetadata.encode(m.promptTemplateMetadata, w.uint32(378).fork(), q + 1).ldelim();
+            if (m.streamPhase != null && Object.hasOwnProperty.call(m, "streamPhase"))
+                w.uint32(384).int32(m.streamPhase);
             if (m.internalMetadata != null && Object.hasOwnProperty.call(m, "internalMetadata"))
                 w.uint32(7994).bytes(m.internalMetadata);
             return w;
@@ -19180,6 +19193,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 47: {
                         m.promptTemplateMetadata = $root.proto.BotPromptTemplateMetadata.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 48: {
+                        m.streamPhase = r.int32();
                         break;
                     }
                 case 999: {
@@ -19425,6 +19442,30 @@ export const proto = $root.proto = (() => {
                 if (!$util.isObject(d.promptTemplateMetadata))
                     throw TypeError(".proto.BotMetadata.promptTemplateMetadata: object expected");
                 m.promptTemplateMetadata = $root.proto.BotPromptTemplateMetadata.fromObject(d.promptTemplateMetadata, n + 1);
+            }
+            switch (d.streamPhase) {
+            default:
+                if (typeof d.streamPhase === "number") {
+                    m.streamPhase = d.streamPhase;
+                    break;
+                }
+                break;
+            case "UNSPECIFIED":
+            case 0:
+                m.streamPhase = 0;
+                break;
+            case "FIRST":
+            case 1:
+                m.streamPhase = 1;
+                break;
+            case "INNER":
+            case 2:
+                m.streamPhase = 2;
+                break;
+            case "LAST":
+            case 3:
+                m.streamPhase = 3;
+                break;
             }
             if (d.internalMetadata != null) {
                 if (typeof d.internalMetadata === "string")
@@ -19673,6 +19714,11 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._promptTemplateMetadata = "promptTemplateMetadata";
             }
+            if (m.streamPhase != null && Object.hasOwnProperty.call(m, "streamPhase")) {
+                d.streamPhase = o.enums === String ? $root.proto.BotMetadata.StreamPhase[m.streamPhase] === undefined ? m.streamPhase : $root.proto.BotMetadata.StreamPhase[m.streamPhase] : m.streamPhase;
+                if (o.oneofs)
+                    d._streamPhase = "streamPhase";
+            }
             if (m.internalMetadata != null && Object.hasOwnProperty.call(m, "internalMetadata")) {
                 d.internalMetadata = o.bytes === String ? $util.base64.encode(m.internalMetadata, 0, m.internalMetadata.length) : o.bytes === Array ? Array.prototype.slice.call(m.internalMetadata) : m.internalMetadata;
                 if (o.oneofs)
@@ -19691,6 +19737,15 @@ export const proto = $root.proto = (() => {
             }
             return typeUrlPrefix + "/proto.BotMetadata";
         };
+
+        BotMetadata.StreamPhase = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNSPECIFIED"] = 0;
+            values[valuesById[1] = "FIRST"] = 1;
+            values[valuesById[2] = "INNER"] = 2;
+            values[valuesById[3] = "LAST"] = 3;
+            return values;
+        })();
 
         return BotMetadata;
     })();
@@ -26843,6 +26898,7 @@ export const proto = $root.proto = (() => {
 
             NoiseCertificate.prototype.details = null;
             NoiseCertificate.prototype.signature = null;
+            NoiseCertificate.prototype.altSignature = null;
 
             let $oneOfFields;
 
@@ -26853,6 +26909,11 @@ export const proto = $root.proto = (() => {
 
             Object.defineProperty(NoiseCertificate.prototype, "_signature", {
                 get: $util.oneOfGetter($oneOfFields = ["signature"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            Object.defineProperty(NoiseCertificate.prototype, "_altSignature", {
+                get: $util.oneOfGetter($oneOfFields = ["altSignature"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -26871,6 +26932,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(10).bytes(m.details);
                 if (m.signature != null && Object.hasOwnProperty.call(m, "signature"))
                     w.uint32(18).bytes(m.signature);
+                if (m.altSignature != null && Object.hasOwnProperty.call(m, "altSignature"))
+                    w.uint32(26).bytes(m.altSignature);
                 return w;
             };
 
@@ -26903,6 +26966,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 2: {
                             m.signature = r.bytes();
+                            break;
+                        }
+                    case 3: {
+                            m.altSignature = r.bytes();
                             break;
                         }
                     default:
@@ -26940,6 +27007,12 @@ export const proto = $root.proto = (() => {
                     else if (d.signature.length >= 0)
                         m.signature = d.signature;
                 }
+                if (d.altSignature != null) {
+                    if (typeof d.altSignature === "string")
+                        $util.base64.decode(d.altSignature, m.altSignature = $util.newBuffer($util.base64.length(d.altSignature)), 0);
+                    else if (d.altSignature.length >= 0)
+                        m.altSignature = d.altSignature;
+                }
                 return m;
             };
 
@@ -26960,6 +27033,11 @@ export const proto = $root.proto = (() => {
                     d.signature = o.bytes === String ? $util.base64.encode(m.signature, 0, m.signature.length) : o.bytes === Array ? Array.prototype.slice.call(m.signature) : m.signature;
                     if (o.oneofs)
                         d._signature = "signature";
+                }
+                if (m.altSignature != null && Object.hasOwnProperty.call(m, "altSignature")) {
+                    d.altSignature = o.bytes === String ? $util.base64.encode(m.altSignature, 0, m.altSignature.length) : o.bytes === Array ? Array.prototype.slice.call(m.altSignature) : m.altSignature;
+                    if (o.oneofs)
+                        d._altSignature = "altSignature";
                 }
                 return d;
             };
@@ -26989,6 +27067,8 @@ export const proto = $root.proto = (() => {
                 Details.prototype.key = null;
                 Details.prototype.notBefore = null;
                 Details.prototype.notAfter = null;
+                Details.prototype.altKey = null;
+                Details.prototype.certificateProfile = null;
 
                 let $oneOfFields;
 
@@ -27017,6 +27097,16 @@ export const proto = $root.proto = (() => {
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
+                Object.defineProperty(Details.prototype, "_altKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["altKey"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(Details.prototype, "_certificateProfile", {
+                    get: $util.oneOfGetter($oneOfFields = ["certificateProfile"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
                 Details.create = function create(properties) {
                     return new Details(properties);
                 };
@@ -27038,6 +27128,10 @@ export const proto = $root.proto = (() => {
                         w.uint32(32).uint64(m.notBefore);
                     if (m.notAfter != null && Object.hasOwnProperty.call(m, "notAfter"))
                         w.uint32(40).uint64(m.notAfter);
+                    if (m.altKey != null && Object.hasOwnProperty.call(m, "altKey"))
+                        w.uint32(50).bytes(m.altKey);
+                    if (m.certificateProfile != null && Object.hasOwnProperty.call(m, "certificateProfile"))
+                        w.uint32(64).int32(m.certificateProfile);
                     return w;
                 };
 
@@ -27082,6 +27176,14 @@ export const proto = $root.proto = (() => {
                             }
                         case 5: {
                                 m.notAfter = r.uint64();
+                                break;
+                            }
+                        case 6: {
+                                m.altKey = r.bytes();
+                                break;
+                            }
+                        case 8: {
+                                m.certificateProfile = r.int32();
                                 break;
                             }
                         default:
@@ -27139,6 +27241,48 @@ export const proto = $root.proto = (() => {
                         else if (typeof d.notAfter === "object")
                             m.notAfter = new $util.LongBits(d.notAfter.low >>> 0, d.notAfter.high >>> 0).toNumber(true);
                     }
+                    if (d.altKey != null) {
+                        if (typeof d.altKey === "string")
+                            $util.base64.decode(d.altKey, m.altKey = $util.newBuffer($util.base64.length(d.altKey)), 0);
+                        else if (d.altKey.length >= 0)
+                            m.altKey = d.altKey;
+                    }
+                    switch (d.certificateProfile) {
+                    default:
+                        if (typeof d.certificateProfile === "number") {
+                            m.certificateProfile = d.certificateProfile;
+                            break;
+                        }
+                        break;
+                    case "CERTIFICATE_PROFILE_UNSPECIFIED":
+                    case 0:
+                        m.certificateProfile = 0;
+                        break;
+                    case "XED25519_X25519":
+                    case 1:
+                        m.certificateProfile = 1;
+                        break;
+                    case "P_384_X25519_ML_KEM_512":
+                    case 2:
+                        m.certificateProfile = 2;
+                        break;
+                    case "RSA_3072_X25519_ML_KEM_512":
+                    case 3:
+                        m.certificateProfile = 3;
+                        break;
+                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                    case 4:
+                        m.certificateProfile = 4;
+                        break;
+                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                    case 5:
+                        m.certificateProfile = 5;
+                        break;
+                    case "XED25519_X25519_ML_KEM_512":
+                    case 6:
+                        m.certificateProfile = 6;
+                        break;
+                    }
                     return m;
                 };
 
@@ -27185,6 +27329,16 @@ export const proto = $root.proto = (() => {
                         if (o.oneofs)
                             d._notAfter = "notAfter";
                     }
+                    if (m.altKey != null && Object.hasOwnProperty.call(m, "altKey")) {
+                        d.altKey = o.bytes === String ? $util.base64.encode(m.altKey, 0, m.altKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.altKey) : m.altKey;
+                        if (o.oneofs)
+                            d._altKey = "altKey";
+                    }
+                    if (m.certificateProfile != null && Object.hasOwnProperty.call(m, "certificateProfile")) {
+                        d.certificateProfile = o.enums === String ? $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[m.certificateProfile] === undefined ? m.certificateProfile : $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[m.certificateProfile] : m.certificateProfile;
+                        if (o.oneofs)
+                            d._certificateProfile = "certificateProfile";
+                    }
                     return d;
                 };
 
@@ -27198,6 +27352,18 @@ export const proto = $root.proto = (() => {
                     }
                     return typeUrlPrefix + "/proto.CertChain.NoiseCertificate.Details";
                 };
+
+                Details.CertificateProfile = (function() {
+                    const valuesById = {}, values = Object.create(valuesById);
+                    values[valuesById[0] = "CERTIFICATE_PROFILE_UNSPECIFIED"] = 0;
+                    values[valuesById[1] = "XED25519_X25519"] = 1;
+                    values[valuesById[2] = "P_384_X25519_ML_KEM_512"] = 2;
+                    values[valuesById[3] = "RSA_3072_X25519_ML_KEM_512"] = 3;
+                    values[valuesById[4] = "XED25519_ML_DSA_44_X25519_ML_KEM_512"] = 4;
+                    values[valuesById[5] = "XED25519_ML_DSA_65_X25519_ML_KEM_512"] = 5;
+                    values[valuesById[6] = "XED25519_X25519_ML_KEM_512"] = 6;
+                    return values;
+                })();
 
                 return Details;
             })();
@@ -62446,6 +62612,7 @@ export const proto = $root.proto = (() => {
             ClientHello.prototype.simulateXxkemFs = null;
             ClientHello.prototype.pqMode = null;
             ClientHello.prototype.extendedEphemeral = null;
+            ClientHello.prototype.serverAuthProfile = null;
 
             let $oneOfFields;
 
@@ -62499,6 +62666,11 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            Object.defineProperty(ClientHello.prototype, "_serverAuthProfile", {
+                get: $util.oneOfGetter($oneOfFields = ["serverAuthProfile"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             ClientHello.create = function create(properties) {
                 return new ClientHello(properties);
             };
@@ -62530,6 +62702,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(72).int32(m.pqMode);
                 if (m.extendedEphemeral != null && Object.hasOwnProperty.call(m, "extendedEphemeral"))
                     w.uint32(82).bytes(m.extendedEphemeral);
+                if (m.serverAuthProfile != null && Object.hasOwnProperty.call(m, "serverAuthProfile"))
+                    w.uint32(96).int32(m.serverAuthProfile);
                 return w;
             };
 
@@ -62594,6 +62768,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 10: {
                             m.extendedEphemeral = r.bytes();
+                            break;
+                        }
+                    case 12: {
+                            m.serverAuthProfile = r.int32();
                             break;
                         }
                     default:
@@ -62712,6 +62890,42 @@ export const proto = $root.proto = (() => {
                     else if (d.extendedEphemeral.length >= 0)
                         m.extendedEphemeral = d.extendedEphemeral;
                 }
+                switch (d.serverAuthProfile) {
+                default:
+                    if (typeof d.serverAuthProfile === "number") {
+                        m.serverAuthProfile = d.serverAuthProfile;
+                        break;
+                    }
+                    break;
+                case "CERTIFICATE_PROFILE_UNSPECIFIED":
+                case 0:
+                    m.serverAuthProfile = 0;
+                    break;
+                case "XED25519_X25519":
+                case 1:
+                    m.serverAuthProfile = 1;
+                    break;
+                case "P_384_X25519_ML_KEM_512":
+                case 2:
+                    m.serverAuthProfile = 2;
+                    break;
+                case "RSA_3072_X25519_ML_KEM_512":
+                case 3:
+                    m.serverAuthProfile = 3;
+                    break;
+                case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                case 4:
+                    m.serverAuthProfile = 4;
+                    break;
+                case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                case 5:
+                    m.serverAuthProfile = 5;
+                    break;
+                case "XED25519_X25519_ML_KEM_512":
+                case 6:
+                    m.serverAuthProfile = 6;
+                    break;
+                }
                 return m;
             };
 
@@ -62772,6 +62986,11 @@ export const proto = $root.proto = (() => {
                     d.extendedEphemeral = o.bytes === String ? $util.base64.encode(m.extendedEphemeral, 0, m.extendedEphemeral.length) : o.bytes === Array ? Array.prototype.slice.call(m.extendedEphemeral) : m.extendedEphemeral;
                     if (o.oneofs)
                         d._extendedEphemeral = "extendedEphemeral";
+                }
+                if (m.serverAuthProfile != null && Object.hasOwnProperty.call(m, "serverAuthProfile")) {
+                    d.serverAuthProfile = o.enums === String ? $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[m.serverAuthProfile] === undefined ? m.serverAuthProfile : $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[m.serverAuthProfile] : m.serverAuthProfile;
+                    if (o.oneofs)
+                        d._serverAuthProfile = "serverAuthProfile";
                 }
                 return d;
             };
