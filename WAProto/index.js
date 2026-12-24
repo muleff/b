@@ -24627,6 +24627,10 @@ export const proto = $root.proto = (() => {
             case 5:
                 m.useCase = 5;
                 break;
+            case "WA_CAPI_CARD":
+            case 6:
+                m.useCase = 6;
+                break;
             }
             if (d.signature != null) {
                 if (typeof d.signature === "string")
@@ -24719,6 +24723,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[3] = "P2P_PILLS"] = 3;
             values[valuesById[4] = "WA_WAFFLE"] = 4;
             values[valuesById[5] = "WA_FEATURE_PKI"] = 5;
+            values[valuesById[6] = "WA_CAPI_CARD"] = 6;
             return values;
         })();
 
@@ -24848,6 +24853,10 @@ export const proto = $root.proto = (() => {
                 case "WA_FEATURE_PKI":
                 case 5:
                     m.useCase = 5;
+                    break;
+                case "WA_CAPI_CARD":
+                case 6:
+                    m.useCase = 6;
                     break;
                 }
                 if (d.ski != null) {
@@ -39647,11 +39656,17 @@ export const proto = $root.proto = (() => {
             }
 
             BusinessMessageForwardInfo.prototype.businessOwnerJid = null;
+            BusinessMessageForwardInfo.prototype.originalMessageId = null;
 
             let $oneOfFields;
 
             Object.defineProperty(BusinessMessageForwardInfo.prototype, "_businessOwnerJid", {
                 get: $util.oneOfGetter($oneOfFields = ["businessOwnerJid"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            Object.defineProperty(BusinessMessageForwardInfo.prototype, "_originalMessageId", {
+                get: $util.oneOfGetter($oneOfFields = ["originalMessageId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -39668,6 +39683,8 @@ export const proto = $root.proto = (() => {
                     throw Error("max depth exceeded");
                 if (m.businessOwnerJid != null && Object.hasOwnProperty.call(m, "businessOwnerJid"))
                     w.uint32(10).string(m.businessOwnerJid);
+                if (m.originalMessageId != null && Object.hasOwnProperty.call(m, "originalMessageId"))
+                    w.uint32(18).string(m.originalMessageId);
                 return w;
             };
 
@@ -39698,6 +39715,10 @@ export const proto = $root.proto = (() => {
                             m.businessOwnerJid = r.string();
                             break;
                         }
+                    case 2: {
+                            m.originalMessageId = r.string();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -39724,6 +39745,9 @@ export const proto = $root.proto = (() => {
                 if (d.businessOwnerJid != null) {
                     m.businessOwnerJid = String(d.businessOwnerJid);
                 }
+                if (d.originalMessageId != null) {
+                    m.originalMessageId = String(d.originalMessageId);
+                }
                 return m;
             };
 
@@ -39739,6 +39763,11 @@ export const proto = $root.proto = (() => {
                     d.businessOwnerJid = m.businessOwnerJid;
                     if (o.oneofs)
                         d._businessOwnerJid = "businessOwnerJid";
+                }
+                if (m.originalMessageId != null && Object.hasOwnProperty.call(m, "originalMessageId")) {
+                    d.originalMessageId = m.originalMessageId;
+                    if (o.oneofs)
+                        d._originalMessageId = "originalMessageId";
                 }
                 return d;
             };
@@ -70719,6 +70748,7 @@ export const proto = $root.proto = (() => {
         Message.prototype.paymentDetailsMessage = null;
         Message.prototype.audioStickerPackMessage = null;
         Message.prototype.upiQrImageMessage = null;
+        Message.prototype.forwardedInteractiveA2UiMessage = null;
 
         let $oneOfFields;
 
@@ -71332,6 +71362,11 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        Object.defineProperty(Message.prototype, "_forwardedInteractiveA2UiMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["forwardedInteractiveA2UiMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         Message.create = function create(properties) {
             return new Message(properties);
         };
@@ -71587,6 +71622,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.Message.FutureProofMessage.encode(m.audioStickerPackMessage, w.uint32(1138).fork(), q + 1).ldelim();
             if (m.upiQrImageMessage != null && Object.hasOwnProperty.call(m, "upiQrImageMessage"))
                 $root.proto.Message.UpiQrImageMessage.encode(m.upiQrImageMessage, w.uint32(1146).fork(), q + 1).ldelim();
+            if (m.forwardedInteractiveA2UiMessage != null && Object.hasOwnProperty.call(m, "forwardedInteractiveA2UiMessage"))
+                $root.proto.Message.FutureProofMessage.encode(m.forwardedInteractiveA2UiMessage, w.uint32(1154).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -72099,6 +72136,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 143: {
                         m.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 144: {
+                        m.forwardedInteractiveA2UiMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -72732,6 +72773,11 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.Message.upiQrImageMessage: object expected");
                 m.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.fromObject(d.upiQrImageMessage, n + 1);
             }
+            if (d.forwardedInteractiveA2UiMessage != null) {
+                if (!$util.isObject(d.forwardedInteractiveA2UiMessage))
+                    throw TypeError(".proto.Message.forwardedInteractiveA2UiMessage: object expected");
+                m.forwardedInteractiveA2UiMessage = $root.proto.Message.FutureProofMessage.fromObject(d.forwardedInteractiveA2UiMessage, n + 1);
+            }
             return m;
         };
 
@@ -73352,6 +73398,11 @@ export const proto = $root.proto = (() => {
                 d.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.toObject(m.upiQrImageMessage, o, q + 1);
                 if (o.oneofs)
                     d._upiQrImageMessage = "upiQrImageMessage";
+            }
+            if (m.forwardedInteractiveA2UiMessage != null && Object.hasOwnProperty.call(m, "forwardedInteractiveA2UiMessage")) {
+                d.forwardedInteractiveA2UiMessage = $root.proto.Message.FutureProofMessage.toObject(m.forwardedInteractiveA2UiMessage, o, q + 1);
+                if (o.oneofs)
+                    d._forwardedInteractiveA2UiMessage = "forwardedInteractiveA2UiMessage";
             }
             return d;
         };
@@ -168361,6 +168412,7 @@ export const proto = $root.proto = (() => {
         TEEMessage.prototype.e2EMessage = null;
         TEEMessage.prototype.retrievalRank = null;
         TEEMessage.prototype.senderDeviceId = null;
+        TEEMessage.prototype.senderPrimaryIk = null;
 
         let $oneOfFields;
 
@@ -168429,6 +168481,11 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        Object.defineProperty(TEEMessage.prototype, "_senderPrimaryIk", {
+            get: $util.oneOfGetter($oneOfFields = ["senderPrimaryIk"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         TEEMessage.create = function create(properties) {
             return new TEEMessage(properties);
         };
@@ -168492,6 +168549,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(152).int32(m.retrievalRank);
             if (m.senderDeviceId != null && Object.hasOwnProperty.call(m, "senderDeviceId"))
                 w.uint32(176).uint32(m.senderDeviceId);
+            if (m.senderPrimaryIk != null && Object.hasOwnProperty.call(m, "senderPrimaryIk"))
+                w.uint32(186).bytes(m.senderPrimaryIk);
             return w;
         };
 
@@ -168615,6 +168674,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 22: {
                         m.senderDeviceId = r.uint32();
+                        break;
+                    }
+                case 23: {
+                        m.senderPrimaryIk = r.bytes();
                         break;
                     }
                 default:
@@ -168843,6 +168906,12 @@ export const proto = $root.proto = (() => {
             if (d.senderDeviceId != null) {
                 m.senderDeviceId = d.senderDeviceId >>> 0;
             }
+            if (d.senderPrimaryIk != null) {
+                if (typeof d.senderPrimaryIk === "string")
+                    $util.base64.decode(d.senderPrimaryIk, m.senderPrimaryIk = $util.newBuffer($util.base64.length(d.senderPrimaryIk)), 0);
+                else if (d.senderPrimaryIk.length >= 0)
+                    m.senderPrimaryIk = d.senderPrimaryIk;
+            }
             return m;
         };
 
@@ -168967,6 +169036,11 @@ export const proto = $root.proto = (() => {
                 d.senderDeviceId = m.senderDeviceId;
                 if (o.oneofs)
                     d._senderDeviceId = "senderDeviceId";
+            }
+            if (m.senderPrimaryIk != null && Object.hasOwnProperty.call(m, "senderPrimaryIk")) {
+                d.senderPrimaryIk = o.bytes === String ? $util.base64.encode(m.senderPrimaryIk, 0, m.senderPrimaryIk.length) : o.bytes === Array ? Array.prototype.slice.call(m.senderPrimaryIk) : m.senderPrimaryIk;
+                if (o.oneofs)
+                    d._senderPrimaryIk = "senderPrimaryIk";
             }
             return d;
         };
@@ -171892,6 +171966,7 @@ export const proto = $root.proto = (() => {
         TEEServerInitiatedSendRequest.prototype.threadKey = null;
         TEEServerInitiatedSendRequest.prototype.senderDeviceId = null;
         TEEServerInitiatedSendRequest.prototype.responses = $util.emptyArray;
+        TEEServerInitiatedSendRequest.prototype.senderPrimaryIk = null;
 
         let $oneOfFields;
 
@@ -171912,6 +171987,11 @@ export const proto = $root.proto = (() => {
 
         Object.defineProperty(TEEServerInitiatedSendRequest.prototype, "_senderDeviceId", {
             get: $util.oneOfGetter($oneOfFields = ["senderDeviceId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        Object.defineProperty(TEEServerInitiatedSendRequest.prototype, "_senderPrimaryIk", {
+            get: $util.oneOfGetter($oneOfFields = ["senderPrimaryIk"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -171938,6 +172018,8 @@ export const proto = $root.proto = (() => {
                 for (var i = 0; i < m.responses.length; ++i)
                     $root.proto.TEEResponse.encode(m.responses[i], w.uint32(42).fork(), q + 1).ldelim();
             }
+            if (m.senderPrimaryIk != null && Object.hasOwnProperty.call(m, "senderPrimaryIk"))
+                w.uint32(50).bytes(m.senderPrimaryIk);
             return w;
         };
 
@@ -171986,6 +172068,10 @@ export const proto = $root.proto = (() => {
                         m.responses.push($root.proto.TEEResponse.decode(r, r.uint32(), undefined, n + 1));
                         break;
                     }
+                case 6: {
+                        m.senderPrimaryIk = r.bytes();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -172031,6 +172117,12 @@ export const proto = $root.proto = (() => {
                     m.responses[i] = $root.proto.TEEResponse.fromObject(d.responses[i], n + 1);
                 }
             }
+            if (d.senderPrimaryIk != null) {
+                if (typeof d.senderPrimaryIk === "string")
+                    $util.base64.decode(d.senderPrimaryIk, m.senderPrimaryIk = $util.newBuffer($util.base64.length(d.senderPrimaryIk)), 0);
+                else if (d.senderPrimaryIk.length >= 0)
+                    m.senderPrimaryIk = d.senderPrimaryIk;
+            }
             return m;
         };
 
@@ -172070,6 +172162,11 @@ export const proto = $root.proto = (() => {
                 for (var j = 0; j < m.responses.length; ++j) {
                     d.responses[j] = $root.proto.TEEResponse.toObject(m.responses[j], o, q + 1);
                 }
+            }
+            if (m.senderPrimaryIk != null && Object.hasOwnProperty.call(m, "senderPrimaryIk")) {
+                d.senderPrimaryIk = o.bytes === String ? $util.base64.encode(m.senderPrimaryIk, 0, m.senderPrimaryIk.length) : o.bytes === Array ? Array.prototype.slice.call(m.senderPrimaryIk) : m.senderPrimaryIk;
+                if (o.oneofs)
+                    d._senderPrimaryIk = "senderPrimaryIk";
             }
             return d;
         };
