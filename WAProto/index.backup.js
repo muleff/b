@@ -27641,7 +27641,6 @@ export const proto = $root.proto = (() => {
 
             NoiseCertificate.prototype.details = null;
             NoiseCertificate.prototype.signature = null;
-            NoiseCertificate.prototype.altSignature = null;
 
             let $oneOfFields;
 
@@ -27652,11 +27651,6 @@ export const proto = $root.proto = (() => {
 
             Object.defineProperty(NoiseCertificate.prototype, "_signature", {
                 get: $util.oneOfGetter($oneOfFields = ["signature"]),
-                set: $util.oneOfSetter($oneOfFields)
-            });
-
-            Object.defineProperty(NoiseCertificate.prototype, "_altSignature", {
-                get: $util.oneOfGetter($oneOfFields = ["altSignature"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -27675,8 +27669,6 @@ export const proto = $root.proto = (() => {
                     w.uint32(10).bytes(m.details);
                 if (m.signature != null && Object.hasOwnProperty.call(m, "signature"))
                     w.uint32(18).bytes(m.signature);
-                if (m.altSignature != null && Object.hasOwnProperty.call(m, "altSignature"))
-                    w.uint32(26).bytes(m.altSignature);
                 return w;
             };
 
@@ -27709,10 +27701,6 @@ export const proto = $root.proto = (() => {
                         }
                     case 2: {
                             m.signature = r.bytes();
-                            break;
-                        }
-                    case 3: {
-                            m.altSignature = r.bytes();
                             break;
                         }
                     default:
@@ -27750,12 +27738,6 @@ export const proto = $root.proto = (() => {
                     else if (d.signature.length >= 0)
                         m.signature = d.signature;
                 }
-                if (d.altSignature != null) {
-                    if (typeof d.altSignature === "string")
-                        $util.base64.decode(d.altSignature, m.altSignature = $util.newBuffer($util.base64.length(d.altSignature)), 0);
-                    else if (d.altSignature.length >= 0)
-                        m.altSignature = d.altSignature;
-                }
                 return m;
             };
 
@@ -27776,11 +27758,6 @@ export const proto = $root.proto = (() => {
                     d.signature = o.bytes === String ? $util.base64.encode(m.signature, 0, m.signature.length) : o.bytes === Array ? Array.prototype.slice.call(m.signature) : m.signature;
                     if (o.oneofs)
                         d._signature = "signature";
-                }
-                if (m.altSignature != null && Object.hasOwnProperty.call(m, "altSignature")) {
-                    d.altSignature = o.bytes === String ? $util.base64.encode(m.altSignature, 0, m.altSignature.length) : o.bytes === Array ? Array.prototype.slice.call(m.altSignature) : m.altSignature;
-                    if (o.oneofs)
-                        d._altSignature = "altSignature";
                 }
                 return d;
             };
@@ -27810,8 +27787,6 @@ export const proto = $root.proto = (() => {
                 Details.prototype.key = null;
                 Details.prototype.notBefore = null;
                 Details.prototype.notAfter = null;
-                Details.prototype.altKey = null;
-                Details.prototype.certificateProfile = null;
 
                 let $oneOfFields;
 
@@ -27840,16 +27815,6 @@ export const proto = $root.proto = (() => {
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
-                Object.defineProperty(Details.prototype, "_altKey", {
-                    get: $util.oneOfGetter($oneOfFields = ["altKey"]),
-                    set: $util.oneOfSetter($oneOfFields)
-                });
-
-                Object.defineProperty(Details.prototype, "_certificateProfile", {
-                    get: $util.oneOfGetter($oneOfFields = ["certificateProfile"]),
-                    set: $util.oneOfSetter($oneOfFields)
-                });
-
                 Details.create = function create(properties) {
                     return new Details(properties);
                 };
@@ -27871,10 +27836,6 @@ export const proto = $root.proto = (() => {
                         w.uint32(32).uint64(m.notBefore);
                     if (m.notAfter != null && Object.hasOwnProperty.call(m, "notAfter"))
                         w.uint32(40).uint64(m.notAfter);
-                    if (m.altKey != null && Object.hasOwnProperty.call(m, "altKey"))
-                        w.uint32(50).bytes(m.altKey);
-                    if (m.certificateProfile != null && Object.hasOwnProperty.call(m, "certificateProfile"))
-                        w.uint32(64).int32(m.certificateProfile);
                     return w;
                 };
 
@@ -27919,14 +27880,6 @@ export const proto = $root.proto = (() => {
                             }
                         case 5: {
                                 m.notAfter = r.uint64();
-                                break;
-                            }
-                        case 6: {
-                                m.altKey = r.bytes();
-                                break;
-                            }
-                        case 8: {
-                                m.certificateProfile = r.int32();
                                 break;
                             }
                         default:
@@ -27984,48 +27937,6 @@ export const proto = $root.proto = (() => {
                         else if (typeof d.notAfter === "object")
                             m.notAfter = new $util.LongBits(d.notAfter.low >>> 0, d.notAfter.high >>> 0).toNumber(true);
                     }
-                    if (d.altKey != null) {
-                        if (typeof d.altKey === "string")
-                            $util.base64.decode(d.altKey, m.altKey = $util.newBuffer($util.base64.length(d.altKey)), 0);
-                        else if (d.altKey.length >= 0)
-                            m.altKey = d.altKey;
-                    }
-                    switch (d.certificateProfile) {
-                    default:
-                        if (typeof d.certificateProfile === "number") {
-                            m.certificateProfile = d.certificateProfile;
-                            break;
-                        }
-                        break;
-                    case "CERTIFICATE_PROFILE_UNSPECIFIED":
-                    case 0:
-                        m.certificateProfile = 0;
-                        break;
-                    case "XED25519_X25519":
-                    case 1:
-                        m.certificateProfile = 1;
-                        break;
-                    case "P_384_X25519_ML_KEM_512":
-                    case 2:
-                        m.certificateProfile = 2;
-                        break;
-                    case "RSA_3072_X25519_ML_KEM_512":
-                    case 3:
-                        m.certificateProfile = 3;
-                        break;
-                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
-                    case 4:
-                        m.certificateProfile = 4;
-                        break;
-                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
-                    case 5:
-                        m.certificateProfile = 5;
-                        break;
-                    case "XED25519_X25519_ML_KEM_512":
-                    case 6:
-                        m.certificateProfile = 6;
-                        break;
-                    }
                     return m;
                 };
 
@@ -28071,16 +27982,6 @@ export const proto = $root.proto = (() => {
                             d.notAfter = o.longs === String ? longToString(m.notAfter, true) : o.longs === Number ? longToNumber(m.notAfter, true) : m.notAfter;
                         if (o.oneofs)
                             d._notAfter = "notAfter";
-                    }
-                    if (m.altKey != null && Object.hasOwnProperty.call(m, "altKey")) {
-                        d.altKey = o.bytes === String ? $util.base64.encode(m.altKey, 0, m.altKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.altKey) : m.altKey;
-                        if (o.oneofs)
-                            d._altKey = "altKey";
-                    }
-                    if (m.certificateProfile != null && Object.hasOwnProperty.call(m, "certificateProfile")) {
-                        d.certificateProfile = o.enums === String ? $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[m.certificateProfile] === undefined ? m.certificateProfile : $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[m.certificateProfile] : m.certificateProfile;
-                        if (o.oneofs)
-                            d._certificateProfile = "certificateProfile";
                     }
                     return d;
                 };
